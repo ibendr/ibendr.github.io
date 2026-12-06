@@ -1,3 +1,8 @@
-f=puzzle${1#puzzle}
+i=$1
+if [[ $i == p7-* ]] ; then
+	f=$i ;
+else
+	f=puzzle${i#puzzle} ;
+fi
 echo $f
 ./xwd.py -f ${f} ; ./xwd.py -i ${f} ; ./xwddraft2html.py -k ${f}
